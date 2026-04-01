@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1 — Mendelian Genetics</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A6B;--navy2:#243F7A;--navy-lt:#EBF0FA;--navy-xlt:#F5F7FD;--teal:#0B6E6E;--gold:#C8960A;--gold-lt:#FFF8E1;--ink:#0F1B2D;--muted:#6B7280;--border:#D1D9E6;--bg:#F2F5FB;--correct:#1A6B3C;--correct-lt:#E6F4EA;--wrong:#9B1C1C;--wrong-lt:#FFF0F0;--card-shadow:0 2px 16px rgba(27,58,107,.10)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.countdown-bar{background:linear-gradient(90deg,#C8960A,#E8B020);text-align:center;padding:7px;font-size:13px;font-weight:600;color:#fff;letter-spacing:.5px}
+.top-nav{background:var(--navy);padding:0 20px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:0;box-shadow:0 2px 12px rgba(0,0,0,.25);overflow-x:auto}
+.top-nav a{color:rgba(255,255,255,.65);text-decoration:none;font-size:13px;font-weight:600;padding:14px 14px;display:block;transition:all .15s;white-space:nowrap}
+.top-nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.top-nav .brand{font-family:'Fraunces',serif;font-size:14px;font-weight:900;color:#fff;padding:14px 18px 14px 0;border-right:1px solid rgba(255,255,255,.15);margin-right:4px;white-space:nowrap}
+.hero{background:var(--navy);padding:52px 24px 44px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 40%,#2a4fa0,transparent 70%),radial-gradient(ellipse 40% 80% at 5% 90%,#0a3535,transparent 60%);pointer-events:none}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7BA9E0;margin-bottom:14px}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(30px,5vw,50px);font-weight:900;color:#fff;line-height:1.05;margin-bottom:12px}
+.hero h1 em{color:#6FC7C7;font-style:normal}
+.hero-sub{font-size:15px;color:#9AB8D8;max-width:520px;line-height:1.6;margin-bottom:28px}
+.progress-strip{display:flex;gap:8px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 14px;font-size:12px;color:#C2D6EC;display:flex;align-items:center;gap:6px}
+.prog-pill .dot{width:8px;height:8px;border-radius:50%;background:#6FC7C7}
+.container{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.section{margin-bottom:56px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.section-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fraunces',serif;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-title{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--navy)}
+.section-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.reading-card{background:#fff;border-radius:16px;padding:32px;box-shadow:var(--card-shadow);border:1px solid var(--border)}
+.reading-card h3{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.reading-card p{font-size:14.5px;line-height:1.75;color:#374151;margin-bottom:14px}
+.reading-card p:last-child{margin-bottom:0}
+.callout{background:var(--navy-lt);border-left:3px solid var(--navy);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:14px;color:var(--navy)}
+.callout strong{display:block;margin-bottom:4px}
+.key-term{font-weight:700;color:var(--navy);background:var(--navy-xlt);padding:1px 5px;border-radius:3px}
+.mcq-card{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--card-shadow);border:1px solid var(--border);margin-bottom:16px}
+.mcq-q{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:18px;line-height:1.5}
+.mcq-q span{font-family:'DM Mono',monospace;font-size:11px;background:var(--navy);color:#fff;padding:2px 8px;border-radius:4px;margin-right:8px}
+.mcq-opts{display:flex;flex-direction:column;gap:8px}
+.mcq-opt{padding:12px 16px;border-radius:10px;border:2px solid var(--border);cursor:pointer;font-size:14px;transition:all .15s;background:#fff;display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%}
+.mcq-opt:hover:not(.locked){border-color:var(--navy);background:var(--navy-xlt)}
+.mcq-opt .ltr{font-family:'DM Mono',monospace;font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0;margin-top:1px;min-width:18px}
+.mcq-opt.correct{border-color:var(--correct);background:var(--correct-lt)}
+.mcq-opt.correct .ltr{color:var(--correct)}
+.mcq-opt.wrong{border-color:var(--wrong);background:var(--wrong-lt)}
+.mcq-opt.wrong .ltr{color:var(--wrong)}
+.mcq-opt.locked{cursor:default}
+.feedback{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:13.5px;line-height:1.6;display:none}
+.feedback.show{display:block}
+.feedback.correct{background:var(--correct-lt);border:1px solid #86EFAC;color:var(--correct)}
+.feedback.wrong{background:var(--wrong-lt);border:1px solid #FCA5A5;color:var(--wrong)}
+.fb-head{font-weight:700;margin-bottom:6px}
+.steps-wrap{display:flex;flex-direction:column}
+.step-item{display:flex;gap:0;position:relative}
+.step-item:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--border);z-index:0}
+.step-icon{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fraunces',serif;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;margin-right:20px;margin-bottom:28px}
+.step-content{flex:1;padding-bottom:28px}
+.step-content h4{font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step-content p{font-size:14px;color:#374151;line-height:1.7;margin-bottom:8px}
+.step-content .eg{background:var(--navy-xlt);border-radius:10px;padding:14px 16px;font-size:13.5px;margin-top:10px}
+.step-content .eg strong{color:var(--navy);display:block;margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-family:'DM Mono',monospace}
+.punnett-demo{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--card-shadow);border:1px solid var(--border);margin-bottom:20px}
+.punnett-demo h4{font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.punnett-demo p{font-size:14px;color:var(--muted);margin-bottom:20px}
+.p-controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:flex-end}
+.p-control{display:flex;flex-direction:column;gap:4px}
+.p-control label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-family:'DM Mono',monospace}
+.p-control select{padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;cursor:pointer}
+.p-btn{padding:10px 20px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s}
+.p-btn:hover{background:var(--navy2)}
+.punnett-grid{display:grid;grid-template-columns:60px 1fr 1fr;gap:4px;max-width:240px;margin-bottom:20px}
+.pg-cell{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-family:'Fraunces',serif;font-size:18px;font-weight:700}
+.pg-header{background:var(--navy);color:#fff;font-size:16px}
+.pg-corner{background:transparent}
+.pg-result{background:var(--navy-lt);color:var(--navy);transition:all .3s}
+@keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.results-box{background:var(--navy-xlt);border-radius:10px;padding:16px;font-size:14px}
+.results-box h5{font-family:'Fraunces',serif;font-size:15px;color:var(--navy);margin-bottom:8px}
+.result-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.result-row:last-child{border-bottom:none}
+.result-row .rl{color:var(--muted)}
+.result-row .rv{font-weight:600;color:var(--navy)}
+.fc-wrap{position:relative}
+.fc-progress{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.fc-dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:background .3s}
+.fc-dot.known{background:var(--correct)}
+.fc-dot.studying{background:#F59E0B}
+.flashcard{perspective:1000px;height:200px;cursor:pointer;margin-bottom:16px}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;box-shadow:var(--card-shadow)}
+.fc-front{background:var(--navy);color:#fff}
+.fc-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7BA9E0;margin-bottom:12px}
+.fc-term{font-family:'Fraunces',serif;font-size:26px;font-weight:700}
+.fc-back{background:#fff;border:2px solid var(--border);transform:rotateY(180deg)}
+.fc-def{font-size:14.5px;color:var(--ink);line-height:1.6}
+.fc-ex{font-size:12.5px;color:var(--muted);margin-top:8px;font-style:italic}
+.fc-hint{font-size:12px;text-align:center;color:var(--muted);margin-bottom:16px}
+.fc-actions{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.fc-btn{padding:10px 24px;border-radius:10px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.fc-btn.know{background:var(--correct);color:#fff}
+.fc-btn.again{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.fc-counter{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+.fc-done{background:#fff;border-radius:16px;padding:40px;text-align:center;box-shadow:var(--card-shadow);display:none}
+.fc-done h3{font-family:'Fraunces',serif;font-size:24px;color:var(--navy);margin-bottom:8px}
+.fc-done p{color:var(--muted);margin-bottom:20px}
+.fc-restart{padding:12px 28px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.summary-box{background:linear-gradient(135deg,var(--navy),#2a4fa0);border-radius:16px;padding:32px;color:#fff;margin-bottom:20px}
+.summary-box h3{font-family:'Fraunces',serif;font-size:20px;margin-bottom:16px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;font-size:13.5px;color:#C8DCF4;line-height:1.5}
+.sum-item strong{display:block;color:#fff;margin-bottom:4px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="countdown-bar">🗓️ Unit 5 Assessment: <strong>April 8</strong> — <span id="days-left"></span> days to go! You've got this!</div>
+
+<nav class="top-nav">
+  <div class="brand">Unit 5 · L1</div>
+  <a href="#reading">📖 Reading</a>
+  <a href="#check">✅ Check</a>
+  <a href="#mono">🔬 Monohybrid</a>
+  <a href="#dihybrid">🧬 Dihybrid</a>
+  <a href="#cards">🃏 Flashcards</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">MYP Biology · Unit 5 · Lesson 1 of 4</div>
+    <h1>Mendelian <em>Genetics</em></h1>
+    <p class="hero-sub">Mendel's three laws, Punnett squares, and predicting traits. Work at your own pace — alone, with a partner, or in your group. Use this page to complete your student handout.</p>
+    <div class="progress-strip">
+      <div class="prog-pill"><div class="dot"></div>Reading + comprehension check</div>
+      <div class="prog-pill"><div class="dot"></div>Step-by-step Punnett square guides</div>
+      <div class="prog-pill"><div class="dot"></div>Interactive cross simulator</div>
+      <div class="prog-pill"><div class="dot"></div>Vocabulary flashcards</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ① READING -->
+<div class="section" id="reading">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div><div class="section-title">The Reading</div><div class="section-sub">Read all the way through first, then answer the questions below</div></div>
+  </div>
+  <div class="reading-card">
+    <h3>🌱 Gregor Mendel & the Foundations of Genetics</h3>
+    <p>In the 1850s, an Austrian monk named <span class="key-term">Gregor Mendel</span> began crossing pea plants in his monastery garden. He tracked traits like seed shape, flower color, and plant height across thousands of plants and multiple generations. From his observations, he developed three laws that still form the foundation of genetics today — we now call them <em>Mendel's Laws of Inheritance</em>.</p>
+    <div class="callout"><strong>Why pea plants?</strong>Pea plants were the perfect research organism: they naturally self-pollinate (giving Mendel control over crosses), they produce large numbers of offspring quickly, and their traits come in clear "either-or" forms — seeds are either round or wrinkled, flowers are either purple or white. Mendel also started with <em>purebred</em> plants that always produced the same trait generation after generation.</div>
+
+    <h3 style="margin-top:22px">⚖️ The Three Laws</h3>
+    <p>The <span class="key-term">Law of Dominance</span> explains that when two different alleles are present, one — the <em>dominant</em> allele — will be expressed, while the other — the <em>recessive</em> allele — is hidden. We write dominant alleles as uppercase letters (e.g., <strong>B</strong>) and recessive alleles as lowercase (e.g., <strong>b</strong>). A person with genotype Bb will show the dominant trait, because B masks b.</p>
+    <p>The <span class="key-term">Law of Segregation</span> describes what happens when gametes (eggs and sperm) are formed during meiosis. The two alleles an organism carries for each gene <em>separate</em>, so each gamete carries only ONE allele. When fertilization occurs, the new organism inherits one allele from each parent — restoring the pair.</p>
+    <p>The <span class="key-term">Law of Independent Assortment</span> tells us that genes for different traits sort into gametes independently of each other — provided those genes are on different chromosomes. The alleles you inherit for hair color have nothing to do with the alleles you inherit for height.</p>
+
+    <h3 style="margin-top:22px">🔑 Essential Vocabulary</h3>
+    <p>A <span class="key-term">gene</span> is a section of DNA that codes for a protein, and ultimately, a trait. An <span class="key-term">allele</span> is one version of a gene. Every individual carries two alleles for each gene — one from each parent. When both alleles are the same, the individual is <span class="key-term">homozygous</span> (BB or bb). When the alleles differ, the individual is <span class="key-term">heterozygous</span> (Bb).</p>
+    <p>The combination of alleles an organism carries is its <span class="key-term">genotype</span>. The physical, observable trait that results is the <span class="key-term">phenotype</span>. Here is the crucial insight: two organisms with different genotypes (BB and Bb) can have the <em>identical phenotype</em> — both show the dominant trait, even though one carries a hidden recessive allele.</p>
+    <div class="callout"><strong>Key insight — Hidden Alleles:</strong>Two brown-haired parents (both Bb) can have a blonde child (bb). Each parent carries a hidden recessive allele that doesn't show in their phenotype. When meiosis separates their alleles and fertilization combines them, there is a 1-in-4 chance both parents pass their b allele to the same child.</div>
+  </div>
+</div>
+
+<!-- ② CHECK -->
+<div class="section" id="check">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div><div class="section-title">Check for Understanding</div><div class="section-sub">Based on the reading — click any answer to see detailed feedback</div></div>
+  </div>
+  <div id="mcq"></div>
+</div>
+
+<!-- ③ MONOHYBRID -->
+<div class="section" id="mono">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div><div class="section-title">How to Do a Monohybrid Cross</div><div class="section-sub">5-step process — then try the interactive simulator</div></div>
+  </div>
+
+  <div class="steps-wrap">
+    <div class="step-item">
+      <div class="step-icon">1</div>
+      <div class="step-content">
+        <h4>Identify the trait and assign letters</h4>
+        <p>Choose one letter to represent the gene. The UPPERCASE letter = dominant allele; the lowercase letter = recessive allele.</p>
+        <div class="eg"><strong>Example</strong>In pea plants, round seeds (R) are dominant to wrinkled seeds (r). R = round (dominant), r = wrinkled (recessive).</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">2</div>
+      <div class="step-content">
+        <h4>Write the parent genotypes</h4>
+        <p>Based on the problem description, write out each parent's two alleles. "Homozygous dominant" = two uppercase (RR). "Homozygous recessive" = two lowercase (rr). "Heterozygous" = one of each (Rr).</p>
+        <div class="eg"><strong>Example</strong>"Cross a heterozygous plant with a wrinkled-seed plant" → Parent 1: Rr, Parent 2: rr</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">3</div>
+      <div class="step-content">
+        <h4>Find the gametes each parent can make</h4>
+        <p>Split each parent's genotype into its two alleles — these are the possible gametes. The Law of Segregation says each gamete gets only ONE allele.</p>
+        <div class="eg"><strong>Example</strong>Rr → gametes: R and r &nbsp;|&nbsp; rr → gametes: r and r (only one type)</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">4</div>
+      <div class="step-content">
+        <h4>Set up and fill in the Punnett square</h4>
+        <p>Write one parent's gametes across the TOP of a 2×2 grid. Write the other parent's gametes down the SIDE. Fill each box by combining the letter from above with the letter from the side (put the uppercase letter first).</p>
+        <div class="eg"><strong>Example</strong>Rr × rr → Top: R, r. Side: r, r. Fill boxes: Rr | rr | Rr | rr</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">5</div>
+      <div class="step-content">
+        <h4>Calculate genotypic AND phenotypic ratios</h4>
+        <p><strong>Genotypic ratio:</strong> Count each unique genotype. Write as a ratio or percentage (e.g., 1 RR : 2 Rr : 1 rr).</p>
+        <p><strong>Phenotypic ratio:</strong> Group genotypes by what they LOOK like. Any genotype with at least one uppercase (dominant) allele shows the dominant phenotype. Only a homozygous recessive (rr) shows the recessive phenotype.</p>
+        <div class="eg"><strong>Example for Rr × rr</strong>Boxes: Rr, rr, Rr, rr → Genotypic: 2 Rr : 2 rr (1:1) → Phenotypic: 2 Round : 2 Wrinkled (1:1) = 50% Round, 50% Wrinkled</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="punnett-demo">
+    <h4>🔬 Interactive Monohybrid Cross Simulator</h4>
+    <p>Choose parent genotypes and click Run Cross to see the Punnett square fill in and ratios calculate automatically.</p>
+    <div class="p-controls">
+      <div class="p-control"><label>Parent 1</label>
+        <select id="p1">
+          <option value="RR">RR — Homozygous Dominant</option>
+          <option value="Rr" selected>Rr — Heterozygous</option>
+          <option value="rr">rr — Homozygous Recessive</option>
+        </select>
+      </div>
+      <div class="p-control"><label>Parent 2</label>
+        <select id="p2">
+          <option value="RR">RR — Homozygous Dominant</option>
+          <option value="Rr">Rr — Heterozygous</option>
+          <option value="rr" selected>rr — Homozygous Recessive</option>
+        </select>
+      </div>
+      <button class="p-btn" onclick="runMono()">Run Cross ▶</button>
+    </div>
+    <div class="punnett-grid" id="mgrid">
+      <div class="pg-cell pg-corner"></div>
+      <div class="pg-cell pg-header" id="mh1">?</div>
+      <div class="pg-cell pg-header" id="mh2">?</div>
+      <div class="pg-cell pg-header" id="ms1">?</div>
+      <div class="pg-cell pg-result" id="mr1">–</div>
+      <div class="pg-cell pg-result" id="mr2">–</div>
+      <div class="pg-cell pg-header" id="ms2">?</div>
+      <div class="pg-cell pg-result" id="mr3">–</div>
+      <div class="pg-cell pg-result" id="mr4">–</div>
+    </div>
+    <div class="results-box" id="mresults" style="display:none">
+      <h5>Results</h5>
+      <div class="result-row"><span class="rl">Genotypic Ratio</span><span class="rv" id="m-geno">—</span></div>
+      <div class="result-row"><span class="rl">Phenotypic Ratio</span><span class="rv" id="m-pheno">—</span></div>
+      <div class="result-row"><span class="rl">Dominant phenotype frequency</span><span class="rv" id="m-dom">—</span></div>
+      <div class="result-row"><span class="rl">Recessive phenotype frequency</span><span class="rv" id="m-rec">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ DIHYBRID -->
+<div class="section" id="dihybrid">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div><div class="section-title">How to Do a Dihybrid Cross</div><div class="section-sub">Two traits at once — FOIL your way through it</div></div>
+  </div>
+
+  <div class="steps-wrap">
+    <div class="step-item">
+      <div class="step-icon">1</div>
+      <div class="step-content">
+        <h4>Assign letters for both traits</h4>
+        <p>Each trait gets its own letter. Keep them clearly separate — never mix up the letters from different traits when filling the grid.</p>
+        <div class="eg"><strong>Example</strong>Trait 1: Tall (T) vs. short (t) &nbsp;|&nbsp; Trait 2: Round (R) vs. wrinkled (r). A dihybrid parent is written: TtRr</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">2</div>
+      <div class="step-content">
+        <h4>Use FOIL to list all 4 gametes</h4>
+        <p>A dihybrid parent (TtRr) can make 4 different gametes. Use <strong>FOIL</strong> from algebra to list them systematically: <strong>F</strong>irst · <strong>O</strong>uter · <strong>I</strong>nner · <strong>L</strong>ast.</p>
+        <div class="eg"><strong>FOIL for TtRr</strong>First: T·R = TR &nbsp;|&nbsp; Outer: T·r = Tr &nbsp;|&nbsp; Inner: t·R = tR &nbsp;|&nbsp; Last: t·r = tr → Gametes: TR, Tr, tR, tr</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">3</div>
+      <div class="step-content">
+        <h4>Build a 4×4 Punnett square</h4>
+        <p>Write one parent's 4 gametes across the top. Write the other parent's 4 gametes down the side. You will have 16 boxes to fill. Combine each top gamete + side gamete to fill each box (dominant alleles first).</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-icon">4</div>
+      <div class="step-content">
+        <h4>Count phenotypes — ask two questions per box</h4>
+        <p>For each of the 16 boxes: (1) Does it have at least one T? (2) Does it have at least one R? This gives you four phenotype combinations.</p>
+        <div class="eg"><strong>The 9:3:3:1 Rule</strong>When BOTH parents are TtRr × TtRr: 9 Tall+Round : 3 Tall+Wrinkled : 3 Short+Round : 1 Short+Wrinkled. This specific 9:3:3:1 only appears with two dihybrid heterozygotes!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="punnett-demo">
+    <h4>🧬 Interactive Dihybrid Cross (TtRr × TtRr)</h4>
+    <p>Click "Generate" to see all 16 boxes filled in, color-coded by phenotype. The classic 9:3:3:1!</p>
+    <button class="p-btn" onclick="runDi()" style="margin-bottom:20px">Generate 4×4 Grid ▶</button>
+    <div id="di-wrap" style="overflow-x:auto"></div>
+    <div id="di-legend" style="display:none;margin-top:12px;display:none">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;background:#E8F4E9;border-radius:3px;display:inline-block;border:1px solid #aaa"></span>Tall + Round (9)</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;background:#EBF0FA;border-radius:3px;display:inline-block;border:1px solid #aaa"></span>Tall + Wrinkled (3)</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;background:#FFF3E0;border-radius:3px;display:inline-block;border:1px solid #aaa"></span>Short + Round (3)</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;background:#FFF0F0;border-radius:3px;display:inline-block;border:1px solid #aaa"></span>Short + Wrinkled (1)</span>
+      </div>
+    </div>
+    <div class="results-box" id="di-results" style="display:none;margin-top:16px">
+      <h5>Phenotypic Ratio = 9 : 3 : 3 : 1</h5>
+      <div class="result-row"><span class="rl">Tall + Round (T_R_)</span><span class="rv">9/16 → 56.25%</span></div>
+      <div class="result-row"><span class="rl">Tall + Wrinkled (T_rr)</span><span class="rv">3/16 → 18.75%</span></div>
+      <div class="result-row"><span class="rl">Short + Round (ttR_)</span><span class="rv">3/16 → 18.75%</span></div>
+      <div class="result-row"><span class="rl">Short + Wrinkled (ttrr)</span><span class="rv">1/16 → 6.25%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ FLASHCARDS -->
+<div class="section" id="cards">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div><div class="section-title">Vocabulary Flashcards</div><div class="section-sub">Click the card to flip it · Mark "Got It" to remove from deck · "Again" keeps it in rotation</div></div>
+  </div>
+  <div class="fc-wrap">
+    <div class="fc-progress" id="fc-dots"></div>
+    <p class="fc-hint">👆 Click the card to flip and see the definition</p>
+    <div class="flashcard" id="fc" onclick="flipFC()">
+      <div class="flashcard-inner">
+        <div class="fc-front"><div class="fc-label">Lesson 1 Term</div><div class="fc-term" id="fc-t">—</div></div>
+        <div class="fc-back"><div class="fc-def" id="fc-d"></div><div class="fc-ex" id="fc-e"></div></div>
+      </div>
+    </div>
+    <div class="fc-counter" id="fc-ct"></div>
+    <div class="fc-actions">
+      <button class="fc-btn again" onclick="markFC(false)">🔄 Again</button>
+      <button class="fc-btn know" onclick="markFC(true)">✅ Got It!</button>
+    </div>
+    <div class="fc-done" id="fc-done">
+      <h3>🎉 Nice Work!</h3>
+      <p id="fc-msg"></p>
+      <button class="fc-restart" onclick="restartFC()">Restart Deck</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-box">
+  <h3>✅ Lesson 1 — Key Takeaways</h3>
+  <div class="sum-grid">
+    <div class="sum-item"><strong>Law of Dominance</strong>Dominant alleles (uppercase) mask recessive alleles (lowercase). One copy of dominant = dominant phenotype. Two copies of recessive = recessive phenotype.</div>
+    <div class="sum-item"><strong>Law of Segregation</strong>Allele pairs separate during meiosis. Each gamete gets exactly ONE allele per gene. This is why Bb produces both B and b gametes.</div>
+    <div class="sum-item"><strong>Law of Independent Assortment</strong>Genes on different chromosomes sort independently into gametes. Hair color alleles don't affect eye color alleles.</div>
+    <div class="sum-item"><strong>Monohybrid Cross Steps</strong>(1) Assign letters (2) Write parent genotypes (3) Find gametes (4) Fill 2×2 grid (5) Calculate genotypic and phenotypic ratios.</div>
+    <div class="sum-item"><strong>Dihybrid Cross — FOIL</strong>For TtRr: gametes are TR, Tr, tR, tr. Build a 4×4 grid. TtRr × TtRr always gives 9:3:3:1 phenotypic ratio.</div>
+    <div class="sum-item"><strong>Genotype ≠ Phenotype</strong>BB and Bb look identical (both show dominant). Only bb shows recessive. You can have the same phenotype from different genotypes!</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// countdown
+(()=>{const t=new Date('2026-04-08');const d=Math.ceil((t-new Date())/(864e5));document.getElementById('days-left').textContent=d>0?d:0;})();
+
+// MCQ
+const QS=[
+  {q:"Mendel chose pea plants for several reasons. Which of the following was NOT a reason?",opts:["Pea plants naturally self-pollinate, giving him breeding control","Pea plants produce large numbers of offspring quickly","Pea plants had clear either-or traits like purple vs. white flowers","Pea plants are the only organisms that follow Mendelian inheritance"],ans:3,
+   fb:{c:"✅ Correct! Pea plants are not uniquely Mendelian — Mendel's laws apply broadly to many sexually reproducing organisms. The other three choices were genuine reasons Mendel chose pea plants.",
+   w:["Pea plants DO self-pollinate, and this was a key reason Mendel chose them — it gave him complete control over which plants crossed with which.","Pea plants DO produce many offspring quickly, which allowed Mendel to gather statistically meaningful data from thousands of crosses.","Pea plants having clear either-or traits (round vs. wrinkled, purple vs. white) was actually one of the MAIN reasons Mendel chose them. These discrete traits made counting and calculating ratios straightforward."]}},
+  {q:"A pea plant has the genotype Rr for seed shape. According to the Law of Segregation, what gametes can this plant produce?",opts:["Only R gametes","Only r gametes","Equal amounts of R and r gametes","RR and rr gametes"],ans:2,
+   fb:{c:"✅ Correct! The Law of Segregation means the two alleles (R and r) separate during meiosis. A Rr plant produces 50% R gametes and 50% r gametes — one allele per gamete.",
+   w:["A RR plant would only produce R gametes. A Rr plant has BOTH alleles, and the Law of Segregation separates them — so it produces BOTH R and r gametes.","A rr plant would only produce r gametes. A Rr plant produces both R and r gametes because meiosis separates the two alleles.","Gametes are haploid — they carry ONE allele, not two. RR and rr would be offspring genotypes, not gametes from a Rr parent."]}},
+  {q:"Two heterozygous brown-haired parents (Bb × Bb) have a blonde child (bb). What explains this?",opts:["Independent assortment moved both b alleles together","Both parents carry a hidden recessive b allele that was passed to the child","A mutation must have occurred in the child","Blonde must be dominant if both parents have brown hair"],ans:1,
+   fb:{c:"✅ Exactly right! Each heterozygous parent (Bb) carries a hidden recessive b allele. During meiosis, alleles separate — and there's a 25% chance both parents pass their b allele to the same child, producing bb (blonde).",
+   w:["Independent assortment is about different genes on different chromosomes sorting independently — it doesn't specifically explain two recessive alleles meeting in one offspring. The key is both parents are Bb carriers.","Mutations happen but are rare. This outcome is perfectly predicted by Mendelian genetics — 25% of children from Bb × Bb will be bb. No mutation required.","If blonde were dominant, we'd expect to see it in most offspring, not just 25%. Blonde being recessive means both parents need to carry it, but only bb individuals show it."]}},
+  {q:"You cross RR (round seeds) × rr (wrinkled seeds). What will ALL offspring look like?",opts:["3 Round : 1 Wrinkled","1 Round : 1 Wrinkled","All offspring will have round seeds (100%)","50% round, 50% wrinkled"],ans:2,
+   fb:{c:"✅ Perfect! Every offspring from RR × rr gets one R allele (from the round parent) and one r allele (from the wrinkled parent). All offspring are Rr — heterozygous. Since R is dominant, ALL are round. The 3:1 ratio only appears in the NEXT generation (F2) when two Rr plants cross.",
+   w:["3:1 comes from crossing Rr × Rr (two heterozygotes), not RR × rr. In RR × rr, every single offspring is Rr.","1:1 is the result of a test cross: Rr × rr. But in RR × rr, every offspring must get R from one parent and r from the other — making all of them Rr.","Close — all offspring ARE round seeded, but not because they're all RR. They're all Rr (heterozygous). They appear round because R dominates r. The correct phrasing is 100% Rr, which shows 100% round phenotype."]}},
+  {q:"What is the critical difference between genotype and phenotype?",opts:["Genotype = visible trait; phenotype = DNA sequence","Genotype = the alleles an organism carries; phenotype = the observable trait","Genotype only includes dominant alleles","They mean the same thing"],ans:1,
+   fb:{c:"✅ Exactly! Genotype is the genetic makeup — the actual alleles (like Bb or RR). Phenotype is what you can observe — brown hair, round seeds. BB and Bb have different genotypes but the same phenotype.",
+   w:["You have these reversed! GENOtype = GENEtic makeup (alleles). PHENOtype = PHENomenon you can observe. 'Geno' = genes, 'Pheno' = what you can see/measure.","Genotype includes ALL alleles, both dominant and recessive. If an organism is Bb, its genotype is Bb — not just B. The recessive allele is still part of the genotype, it's just hidden in the phenotype.","Genotype and phenotype are fundamentally different things! The entire point of the distinction is that the SAME phenotype (brown hair) can come from TWO different genotypes (BB and Bb)."]}},
+];
+
+let qState=[];
+function buildMCQ(){
+  const el=document.getElementById('mcq');
+  QS.forEach((q,qi)=>{
+    qState.push(false);
+    el.innerHTML+=`<div class="mcq-card">
+      <div class="mcq-q"><span>Q${qi+1}</span>${q.q}</div>
+      <div class="mcq-opts">${q.opts.map((o,oi)=>`<button class="mcq-opt" id="o${qi}_${oi}" onclick="pick(${qi},${oi})"><span class="ltr">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="feedback" id="fb${qi}"></div>
+    </div>`;
+  });
+}
+function pick(qi,oi){
+  if(qState[qi])return;
+  qState[qi]=true;
+  const q=QS[qi];
+  document.querySelectorAll(`[id^="o${qi}_"]`).forEach(b=>b.classList.add('locked'));
+  const fb=document.getElementById('fb'+qi);
+  if(oi===q.ans){
+    document.getElementById(`o${qi}_${oi}`).classList.add('correct');
+    fb.className='feedback show correct';
+    fb.innerHTML=`<div class="fb-head">✅ Correct!</div>${q.fb.c}`;
+  } else {
+    document.getElementById(`o${qi}_${oi}`).classList.add('wrong');
+    document.getElementById(`o${qi}_${q.ans}`).classList.add('correct');
+    fb.className='feedback show wrong';
+    fb.innerHTML=`<div class="fb-head">❌ Not quite</div>${q.fb.w[oi]}`;
+  }
+}
+
+// MONOHYBRID
+function gam(g){return [g[0],g[g.length-1]];}
+function comb(a,b){let s=[a,b];s.sort((x,y)=>x.toUpperCase().charCodeAt(0)-y.toUpperCase().charCodeAt(0)||x.localeCompare(y));return s.join('');}
+function isDom(g){return g.split('').some(c=>c===c.toUpperCase()&&c!==c.toLowerCase());}
+function runMono(){
+  const p1=document.getElementById('p1').value,p2=document.getElementById('p2').value;
+  const g1=gam(p1),g2=gam(p2);
+  ['mh1','mh2'].forEach((id,i)=>document.getElementById(id).textContent=g1[i]);
+  ['ms1','ms2'].forEach((id,i)=>document.getElementById(id).textContent=g2[i]);
+  const res=[comb(g1[0],g2[0]),comb(g1[1],g2[0]),comb(g1[0],g2[1]),comb(g1[1],g2[1])];
+  ['mr1','mr2','mr3','mr4'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.textContent=res[i];
+    el.style.animation='none';setTimeout(()=>{el.style.animation='popIn .3s ease';},10);
+  });
+  const cnt={};res.forEach(r=>{cnt[r]=(cnt[r]||0)+1;});
+  const genoStr=Object.entries(cnt).map(([g,c])=>`${c} ${g}`).join(' : ');
+  const dc=res.filter(r=>isDom(r)).length,rc=4-dc;
+  const ph=rc===0?'All Dominant (4:0)':dc===0?'All Recessive (0:4)':dc===rc?'1 Dominant : 1 Recessive':dc===3?'3 Dominant : 1 Recessive':`${dc} Dom : ${rc} Rec`;
+  document.getElementById('m-geno').textContent=genoStr;
+  document.getElementById('m-pheno').textContent=ph;
+  document.getElementById('m-dom').textContent=(dc/4*100)+'%';
+  document.getElementById('m-rec').textContent=(rc/4*100)+'%';
+  document.getElementById('mresults').style.display='block';
+}
+
+// DIHYBRID
+function runDi(){
+  const gams=['TR','Tr','tR','tr'];
+  const wrap=document.getElementById('di-wrap');
+  const COLS=60;const CELL=86;
+  let html=`<div style="display:grid;grid-template-columns:${COLS}px repeat(4,${CELL}px);gap:3px;width:fit-content">`;
+  html+=`<div style="background:transparent"></div>`;
+  gams.forEach(g=>{html+=`<div style="background:#1B3A6B;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:8px;font-size:12px;font-weight:600;font-family:'DM Mono',monospace;height:${COLS}px">${g}</div>`;});
+  gams.forEach((rg,ri)=>{
+    html+=`<div style="background:#1B3A6B;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:8px;font-size:12px;font-weight:600;font-family:'DM Mono',monospace;height:${CELL}px">${rg}</div>`;
+    gams.forEach((cg,ci)=>{
+      const all=(rg+cg).split('');
+      const Tc=all.filter(a=>a==='T').length,Rc=all.filter(a=>a==='R').length;
+      const dT=Tc>0,dR=Rc>0;
+      const bg=dT&&dR?'#E8F4E9':dT&&!dR?'#EBF0FA':!dT&&dR?'#FFF3E0':'#FFF0F0';
+      const tc=dT&&dR?'#1A5C2E':dT&&!dR?'#1B3A6B':!dT&&dR?'#7A3300':'#7A1C1C';
+      const sorted=(Tc===2?'TT':Tc===1?'Tt':'tt')+(Rc===2?'RR':Rc===1?'Rr':'rr');
+      const delay=(ri*4+ci)*0.04;
+      html+=`<div style="background:${bg};color:${tc};border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;font-family:'DM Mono',monospace;height:${CELL}px;animation:popIn .3s ease ${delay}s both">${sorted}</div>`;
+    });
+  });
+  html+='</div>';
+  wrap.innerHTML=html;
+  document.getElementById('di-legend').style.display='flex';
+  document.getElementById('di-results').style.display='block';
+}
+
+// FLASHCARDS
+const CARDS=[
+  {t:"Allele",d:"One version of a gene. Individuals have two alleles for each gene, one from each parent.",e:"B = brown eye allele; b = blue eye allele"},
+  {t:"Dominant Allele",d:"An allele expressed whenever present — even if only one copy exists (heterozygous).",e:"If B is dominant, both BB and Bb show brown eyes"},
+  {t:"Recessive Allele",d:"An allele expressed ONLY when no dominant allele is present (homozygous recessive only).",e:"Blue eyes (bb) only when there is no B allele"},
+  {t:"Homozygous",d:"Having two IDENTICAL alleles for a gene.",e:"BB = homozygous dominant; bb = homozygous recessive"},
+  {t:"Heterozygous",d:"Having two DIFFERENT alleles for a gene.",e:"Bb — shows dominant phenotype but carries hidden recessive"},
+  {t:"Genotype",d:"The actual alleles an organism carries — its genetic makeup.",e:"Bb, RR, ttRr"},
+  {t:"Phenotype",d:"The observable or physical trait that results from the genotype.",e:"Brown hair, round seeds, tall plant"},
+  {t:"Law of Dominance",d:"When two different alleles are present, the dominant one is expressed; the recessive one is hidden.",e:"Bb individual shows brown (dominant) phenotype"},
+  {t:"Law of Segregation",d:"Allele pairs SEPARATE during meiosis — each gamete gets only ONE allele per gene.",e:"Bb parent → 50% B gametes, 50% b gametes"},
+  {t:"Law of Ind. Assortment",d:"Genes for different traits sort into gametes independently of each other (for genes on different chromosomes).",e:"Hair color alleles don't affect which eye color allele goes into the gamete"},
+  {t:"Punnett Square",d:"A grid used to predict the probability of different offspring genotypes and phenotypes.",e:"2×2 for monohybrid; 4×4 for dihybrid"},
+  {t:"Monohybrid Cross",d:"A genetic cross examining ONE trait, using a 2×2 Punnett square.",e:"Rr × Rr → 3:1 phenotypic ratio"},
+  {t:"Dihybrid Cross",d:"A genetic cross examining TWO traits simultaneously, using a 4×4 Punnett square.",e:"TtRr × TtRr → 9:3:3:1 phenotypic ratio"},
+  {t:"Genotypic Ratio",d:"The ratio of GENOTYPE combinations among offspring.",e:"1 RR : 2 Rr : 1 rr from a Rr × Rr cross"},
+  {t:"Phenotypic Ratio",d:"The ratio of OBSERVABLE TRAITS among offspring.",e:"3 Round : 1 Wrinkled from a Rr × Rr cross"},
+  {t:"Purebred",d:"An organism that always produces offspring with the same trait — homozygous for that gene.",e:"RR plants crossed with RR plants always give RR offspring"},
+  {t:"P Generation",d:"The parental generation — the original parents at the start of a genetic experiment.",e:"RR × rr in Mendel's first crosses"},
+  {t:"F1 Generation",d:"The first generation of offspring from the parental cross.",e:"All Rr offspring from RR × rr"},
+  {t:"F2 Generation",d:"The second generation — offspring when F1 individuals cross with each other.",e:"Rr × Rr gives 3:1 round:wrinkled ratio"},
+];
+
+let deck=[],known=[],cur=0;
+function initFC(){
+  deck=[...Array(CARDS.length).keys()];known=new Array(CARDS.length).fill(null);cur=0;
+  dots();showFC();
+  document.getElementById('fc-done').style.display='none';
+  document.getElementById('fc').style.display='block';
+  document.querySelector('.fc-actions').style.display='flex';
+  document.querySelector('.fc-hint').style.display='block';
+  document.getElementById('fc-ct').style.display='block';
+}
+function dots(){
+  const el=document.getElementById('fc-dots');el.innerHTML='';
+  CARDS.forEach((_,i)=>{const d=document.createElement('div');d.className='fc-dot'+(known[i]===true?' known':known[i]===false?' studying':'');el.appendChild(d);});
+}
+function showFC(){
+  if(!deck.length){showFCDone();return;}
+  const c=CARDS[deck[cur%deck.length]];
+  document.getElementById('fc-t').textContent=c.t;
+  document.getElementById('fc-d').textContent=c.d;
+  document.getElementById('fc-e').textContent=c.e||'';
+  document.getElementById('fc-ct').textContent=`Card ${(cur%deck.length)+1} of ${deck.length}`;
+  document.getElementById('fc').classList.remove('flipped');
+}
+function flipFC(){document.getElementById('fc').classList.toggle('flipped');}
+function markFC(ok){
+  if(!deck.length)return;
+  const ci=deck[cur%deck.length];known[ci]=ok;
+  if(ok)deck=deck.filter(i=>i!==ci);else cur++;
+  dots();
+  if(!deck.length){showFCDone();return;}
+  cur=cur%deck.length;showFC();
+}
+function showFCDone(){
+  document.getElementById('fc-done').style.display='block';
+  document.getElementById('fc').style.display='none';
+  document.querySelector('.fc-actions').style.display='none';
+  document.querySelector('.fc-hint').style.display='none';
+  document.getElementById('fc-ct').style.display='none';
+  document.getElementById('fc-msg').textContent=`You mastered ${known.filter(k=>k===true).length} of ${CARDS.length} terms! Keep drilling any tricky ones before April 8.`;
+}
+function restartFC(){initFC();}
+
+buildMCQ();initFC();
+</script>
+
+<!-- ══ GLOSSARY DRAWER ══ -->
+<style>
+
+/* ── GLOSSARY DRAWER ── */
+.gloss-fab{position:fixed;bottom:24px;right:24px;z-index:500;width:56px;height:56px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}
+.gloss-fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,0,0,.28)}
+.gloss-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:501;opacity:0;pointer-events:none;transition:opacity .25s}
+.gloss-overlay.open{opacity:1;pointer-events:all}
+.gloss-drawer{position:fixed;bottom:0;right:0;width:min(480px,100vw);height:80vh;border-radius:20px 20px 0 0;z-index:502;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);overflow:hidden;box-shadow:0 -8px 40px rgba(0,0,0,.2)}
+.gloss-drawer.open{transform:translateY(0)}
+.gloss-header{padding:18px 20px 14px;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.gloss-header h3{font-size:17px;font-weight:700;flex:1}
+.gloss-close{width:32px;height:32px;border-radius:50%;border:none;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.08)}
+.gloss-search-wrap{padding:0 16px 12px;flex-shrink:0}
+.gloss-search{width:100%;padding:10px 14px 10px 36px;border-radius:10px;border:2px solid transparent;font-size:14px;font-family:inherit;transition:border-color .15s;outline:none}
+.gloss-search-icon{position:absolute;left:28px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.gloss-search-rel{position:relative}
+.gloss-filter-row{padding:0 16px 12px;display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.gloss-filter{padding:5px 12px;border-radius:20px;border:1.5px solid;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.gloss-body{flex:1;overflow-y:auto;padding:0 8px 16px}
+.gloss-group-label{padding:8px 12px 4px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:monospace;position:sticky;top:0}
+.gloss-item{padding:12px 14px;margin:3px 4px;border-radius:10px;cursor:pointer;transition:background .12s;border:1px solid transparent}
+.gloss-item:hover{border-color:rgba(0,0,0,.08)}
+.gloss-term{font-size:14px;font-weight:700;margin-bottom:4px}
+.gloss-def{font-size:13.5px;line-height:1.55}
+.gloss-ex{font-size:12px;font-style:italic;margin-top:3px}
+.gloss-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700;font-family:monospace;margin-left:6px;letter-spacing:.3px}
+.gloss-empty{text-align:center;padding:40px 20px;font-size:14px}
+.gloss-count{font-size:11px;font-family:monospace;padding:3px 9px;border-radius:99px;font-weight:700}
+
+.gloss-drawer{background:#F5F7FD}
+.gloss-header{background:#1B3A6B;color:#fff}
+.gloss-header h3{color:#fff}
+.gloss-close{color:#fff;background:rgba(255,255,255,.15)}
+.gloss-close:hover{background:rgba(255,255,255,.25)}
+.gloss-search{background:#fff;color:#0F1B2D;font-family:inherit}
+.gloss-search:focus{border-color:#1B3A6B}
+.gloss-group-label{color:#1B3A6B;background:transparent}
+.gloss-item:hover{background:rgba(0,0,0,.04)!important}
+</style>
+
+<button class="gloss-fab" id="gloss-fab" onclick="openGloss()" title="Open Glossary">📖</button>
+<div class="gloss-overlay" id="gloss-overlay" onclick="closeGloss()"></div>
+<div class="gloss-drawer" id="gloss-drawer">
+  <div class="gloss-header">
+    <h3 id="gloss-title">Lesson 1 Glossary</h3>
+    <span class="gloss-count" id="gloss-count"></span>
+    <button class="gloss-close" onclick="closeGloss()">✕</button>
+  </div>
+  <div class="gloss-search-wrap">
+    <div class="gloss-search-rel">
+      <span class="gloss-search-icon">🔍</span>
+      <input class="gloss-search" id="gloss-search" type="text" placeholder="Search terms..." oninput="renderGloss()" autocomplete="off">
+    </div>
+  </div>
+  <div class="gloss-filter-row" id="gloss-filters"></div>
+  <div class="gloss-body" id="gloss-body"></div>
+</div>
+
+<script>
+const GLOSS_FAB_BG="#1B3A6B";
+const GLOSS_INK="#0F1B2D";
+const GLOSS_MUTED="#6B7280";
+const GLOSS_GROUPS={"foundation":{label:'Alleles & Genes',short:'L1',color:'#1B3A6B',bg:'#EBF0FA',terms:[{term:'Gene',def:'A section of DNA that codes for a protein and ultimately a trait.',ex:'The gene for eye color'},{term:'Allele',def:'One version of a gene. Each individual carries two alleles per gene — one from each parent.',ex:'B = brown eye allele; b = blue eye allele'},{term:'Dominant Allele',def:'An allele expressed whenever present — even if only one copy (heterozygous).',ex:'B is dominant: BB and Bb both show brown eyes'},{term:'Recessive Allele',def:'An allele expressed ONLY when no dominant allele is present (must be homozygous rr).',ex:'Blue eyes (bb) only appear when there is no B allele'},{term:'Homozygous',def:'Having two IDENTICAL alleles for a gene.',ex:'RR (homozygous dominant) or rr (homozygous recessive)'},{term:'Heterozygous',def:'Having two DIFFERENT alleles for a gene.',ex:'Rr — shows dominant phenotype but carries hidden recessive'},{term:'Genotype',def:'The actual alleles an organism carries — its genetic makeup.',ex:'Bb, RR, ttRr'},{term:'Phenotype',def:'The observable or physical trait that results from the genotype.',ex:'Brown hair, round seeds, tall plant'}]},"laws":{label:"Mendel's Three Laws",short:'Laws',color:'#0B6E6E',bg:'#E0F4F4',terms:[{term:'Law of Dominance',def:'A dominant allele is expressed over a recessive allele whenever present in the genotype.',ex:'Bb individual shows brown (dominant) phenotype'},{term:'Law of Segregation',def:'Allele pairs SEPARATE during meiosis — each gamete receives only ONE allele per gene.',ex:'Bb parent → 50% B gametes, 50% b gametes'},{term:'Law of Independent Assortment',def:'Genes on different chromosomes sort into gametes independently of each other.',ex:"Hair color alleles don't affect which eye color allele goes into a gamete"},{term:'Purebred',def:'An organism that always produces offspring with the same trait — homozygous for that gene.',ex:'RR × RR always gives RR offspring'}]},"punnett":{label:'Punnett Squares & Ratios',short:'Crosses',color:'#5535A3',bg:'#EDE7F6',terms:[{term:'Punnett Square',def:'A grid used to predict the probability of different offspring genotypes and phenotypes from a genetic cross.',ex:'2×2 for monohybrid; 4×4 for dihybrid'},{term:'Monohybrid Cross',def:'A genetic cross tracking ONE trait at a time using a 2×2 Punnett square.',ex:'Rr × Rr → 3:1 phenotypic ratio'},{term:'Dihybrid Cross',def:'A genetic cross tracking TWO traits simultaneously using a 4×4 Punnett square (16 boxes).',ex:'TtRr × TtRr → 9:3:3:1 phenotypic ratio'},{term:'Genotypic Ratio',def:'The ratio of different GENOTYPE combinations produced among offspring.',ex:'1 RR : 2 Rr : 1 rr from a Rr × Rr cross'},{term:'Phenotypic Ratio',def:'The ratio of different OBSERVABLE TRAITS produced among offspring.',ex:'3 Round : 1 Wrinkled from a Rr × Rr cross'},{term:'F1 Generation',def:'The first generation of offspring from the parental (P) cross.',ex:'All Rr offspring from RR × rr'},{term:'F2 Generation',def:'The second generation — offspring when F1 individuals cross with each other.',ex:'Rr × Rr gives 3:1 phenotypic ratio'},{term:'Test Cross',def:'Crossing an organism of unknown genotype with a homozygous recessive (rr) to determine its genotype.',ex:'Unknown × rr: if offspring are all dominant → unknown is RR; if 50/50 → unknown is Rr'}]}};
+
+function openGloss(){document.getElementById('gloss-overlay').classList.add('open');document.getElementById('gloss-drawer').classList.add('open');document.getElementById('gloss-search').focus();}
+function closeGloss(){document.getElementById('gloss-overlay').classList.remove('open');document.getElementById('gloss-drawer').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGloss();});
+
+let glossActiveFilter='all';
+
+function initGloss(){
+  const fc=document.getElementById('gloss-filters');
+  const filters=[{id:'all',label:'All Terms'},...Object.keys(GLOSS_GROUPS).map(g=>({id:g,label:GLOSS_GROUPS[g].label}))];
+  fc.innerHTML=filters.map(f=>`<button class="gloss-filter" style="background:${f.id==='all'?GLOSS_FAB_BG:'rgba(0,0,0,.06)'};color:${f.id==='all'?'#fff':GLOSS_INK};border-color:${f.id==='all'?GLOSS_FAB_BG:'transparent'}" id="gf-${f.id}" onclick="setGlossFilter('${f.id}')">${f.label}</button>`).join('');
+  document.getElementById('gloss-fab').style.background=GLOSS_FAB_BG;
+  document.getElementById('gloss-count').style.background=GLOSS_FAB_BG+'22';
+  document.getElementById('gloss-count').style.color=GLOSS_FAB_BG;
+  renderGloss();
+}
+
+function setGlossFilter(f){
+  glossActiveFilter=f;
+  document.querySelectorAll('.gloss-filter').forEach(b=>{
+    const isActive=b.id==='gf-'+f;
+    b.style.background=isActive?GLOSS_FAB_BG:'rgba(0,0,0,.06)';
+    b.style.color=isActive?'#fff':GLOSS_INK;
+    b.style.borderColor=isActive?GLOSS_FAB_BG:'transparent';
+  });
+  renderGloss();
+}
+
+function renderGloss(){
+  const q=document.getElementById('gloss-search').value.toLowerCase().trim();
+  const body=document.getElementById('gloss-body');
+  let html='',count=0;
+  Object.entries(GLOSS_GROUPS).forEach(([gid,group])=>{
+    if(glossActiveFilter!=='all'&&glossActiveFilter!==gid)return;
+    const items=group.terms.filter(t=>!q||(t.term+' '+t.def+(t.ex||'')).toLowerCase().includes(q));
+    if(!items.length)return;
+    html+=`<div class="gloss-group-label" style="color:${group.color};background:${group.bg}">${group.label}</div>`;
+    items.forEach(t=>{
+      count++;
+      html+=`<div class="gloss-item" style="background:${group.bg}22">
+        <div class="gloss-term" style="color:${group.color}">${t.term}<span class="gloss-badge" style="background:${group.bg};color:${group.color}">${group.short}</span></div>
+        <div class="gloss-def" style="color:${GLOSS_INK}">${t.def}</div>
+        ${t.ex?`<div class="gloss-ex" style="color:${GLOSS_MUTED}">e.g. ${t.ex}</div>`:''}
+      </div>`;
+    });
+  });
+  if(!count)html=`<div class="gloss-empty" style="color:${GLOSS_MUTED}">No terms match "<strong>${q}</strong>"</div>`;
+  body.innerHTML=html;
+  document.getElementById('gloss-count').textContent=count+' terms';
+}
+
+initGloss();
+
+</script>
+
+</body>
+</html>
